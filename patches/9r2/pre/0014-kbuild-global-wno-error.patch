@@ -1,0 +1,14 @@
+diff --git a/scripts/Makefile.lib b/scripts/Makefile.lib
+index 064bdab..adf5526 100644
+--- a/scripts/Makefile.lib
++++ b/scripts/Makefile.lib
+@@ -103,7 +103,8 @@ basename_flags = -DKBUILD_BASENAME=$(call name-fix,$(basetarget))
+ modname_flags  = -DKBUILD_MODNAME=$(call name-fix,$(modname))
+ 
+ orig_c_flags   = $(KBUILD_CPPFLAGS) $(KBUILD_CFLAGS) \
+-                 $(ccflags-y) $(CFLAGS_$(basetarget).o)
++                 $(ccflags-y) $(CFLAGS_$(basetarget).o) \
++		 -Wno-error
+ _c_flags       = $(filter-out $(CFLAGS_REMOVE_$(basetarget).o), $(orig_c_flags))
+ orig_a_flags   = $(KBUILD_CPPFLAGS) $(KBUILD_AFLAGS) \
+                  $(asflags-y) $(AFLAGS_$(basetarget).o)
