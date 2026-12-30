@@ -1,0 +1,18 @@
+diff --git a/techpack/Kbuild b/techpack/Kbuild
+index d5f247d..15620ee 100644
+--- a/techpack/Kbuild
++++ b/techpack/Kbuild
+@@ -1,7 +1,12 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ TECHPACK?=y
+ 
+-techpack-dirs := $(shell find $(srctree)/techpack -maxdepth 1 -mindepth 1 -type d -not -name ".*")
++# Only include subdirectories that really ship a Kbuild/Makefile. Vendored
++# submodule placeholders (camera/display/video) are empty in a plain clone and
++# would otherwise break scripts/Makefile.modbuiltin.
++techpack-dirs := $(shell for d in $(srctree)/techpack/*/; do \
++	if [ -e "$$d/Kbuild" ] || [ -e "$$d/Makefile" ]; then echo "$${d%/}"; fi; \
++done)
+ obj-${TECHPACK} += stub/ $(addsuffix /,$(subst $(srctree)/techpack/,,$(techpack-dirs)))
+ 
+ techpack-header-dirs := $(shell find $(srctree)/techpack -maxdepth 1 -mindepth 1 -type d -not -name ".*")
