@@ -1,0 +1,24 @@
+diff --git a/block/Kconfig b/block/Kconfig
+--- a/block/Kconfig
++++ b/block/Kconfig
+@@ -246,8 +246,8 @@
+ 	default y
+ 
+ source block/Kconfig.iosched
+-source block/blk/Kconfig
++# source block/blk/Kconfig  # OPLUS vendor tree not shipped in OSS source
+ 
+ #ifdef OPLUS_FEATURE_SCHED_ASSIST
+-source block/uxio_first/Kconfig
++# source block/uxio_first/Kconfig  # OPLUS vendor tree not shipped in OSS source
+ #endif
+diff --git a/fs/proc/Kconfig b/fs/proc/Kconfig
+--- a/fs/proc/Kconfig
++++ b/fs/proc/Kconfig
+@@ -112,5 +112,5 @@
+ #endif /* OPLUS_FEATURE_TASK_CPUSTATS */
+ 
+ #ifdef OPLUS_FEATURE_HEALTHINFO
+-source fs/proc/healthinfo/Kconfig
++# source fs/proc/healthinfo/Kconfig  # OPLUS vendor tree not shipped in OSS source
+ #endif /* OPLUS_FEATURE_HEALTHINFO */
