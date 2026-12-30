@@ -54,6 +54,49 @@ if [ -n "${KERNEL_MODULES_SOURCE:-}" ]; then
 		fi
 	done
 
+	# --- vendor source fixes needed by clang's integrated assembler ----------
+	# fs/erofs points at vendor/oplus/kernel_4.19/erofs.  Its lz4armv8.S is
+	# written for GNU as (the LOCAL macro plus two instantiations of one macro
+	# with global labels), which clang rejects with "unrecognized instruction
+	# mnemonic" / "symbol already defined".  Drop the asm accelerator and let
+	# the portable C LZ4 decoder in lz4.c do the work.
+	python3 - "${VENDOR_ROOT}" <<'PY'
+import os
+import re
+import sys
+
+root = sys.argv[1]
+pattern = re.compile(
+    r'^erofs-\$\(CONFIG_ARM64\) \+= \$\(addprefix lz4armv8/'
+    r'.*?^[ \t]*\)[ \t]*\n',
+    re.S | re.M,
+)
+old_if = '#if defined(CONFIG_ARM64) && defined(CONFIG_KERNEL_MODE_NEON)'
+new_if = '#if 0 /* lz4armv8.S is not clang-IAS compatible; use the C LZ4 decoder */'
+
+fixed = 0
+for dirpath, _dirnames, filenames in os.walk(os.path.join(root, 'vendor')):
+    if os.path.basename(dirpath) != 'erofs' or 'Makefile' not in filenames:
+        continue
+    hdr = os.path.join(dirpath, 'lz4armv8', 'lz4accel.h')
+    if not os.path.isfile(hdr):
+        continue
+    mk = os.path.join(dirpath, 'Makefile')
+    text = open(mk, encoding='utf-8').read()
+    text2 = pattern.sub('', text)
+    if text2 != text:
+        open(mk, 'w', encoding='utf-8').write(text2)
+    head = open(hdr, encoding='utf-8').read()
+    head2 = head.replace(old_if, new_if)
+    if head2 != head:
+        open(hdr, 'w', encoding='utf-8').write(head2)
+    if text2 != text or head2 != head:
+        fixed += 1
+        print('erofs: disabled lz4armv8 asm accelerator in %s' % dirpath)
+print('erofs vendor fixes applied: %d' % fixed)
+PY
+	ok "vendor source fixes applied"
+
 	rm -rf "$MODULES_DIR"
 	ok "vendor tree staged at ${VENDOR_ROOT}/vendor"
 	endgroup
