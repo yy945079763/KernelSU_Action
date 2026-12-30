@@ -1,0 +1,17 @@
+diff --git a/mm/Makefile b/mm/Makefile
+index ea7c0eb..d26684b 100644
+--- a/mm/Makefile
++++ b/mm/Makefile
+@@ -124,11 +124,7 @@ obj-$(CONFIG_OPLUS_MULTI_KSWAPD) += multi_kswapd/
+ #endif /*OPLUS_FEATURE_MULTI_KSWAPD*/
+ 
+ #if defined(OPLUS_FEATURE_PROCESS_RECLAIM)
+-ifeq ($(OPLUS_FEATURE_PROCESS_RECLAIM), yes)
+-obj-$(CONFIG_PROCESS_RECLAIM_ENHANCE) += process_mm_reclaim.o
+-else
+-obj-$(CONFIG_PROCESS_RECLAIM_ENHANCE) += process_mm_reclaim_weak.o
+-endif
++obj-y += process_mm_reclaim.o
+ #endif /*defined(OPLUS_FEATURE_PROCESS_RECLAIM)
+ 
+ #if defined(OPLUS_FEATURE_VIRTUAL_RESERVE_MEMORY)
