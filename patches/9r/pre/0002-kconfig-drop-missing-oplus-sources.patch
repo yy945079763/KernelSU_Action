@@ -1,0 +1,282 @@
+diff --git a/drivers/base/Kconfig b/drivers/base/Kconfig
+--- a/drivers/base/Kconfig
++++ b/drivers/base/Kconfig
+@@ -157,7 +157,7 @@
+ source "drivers/base/test/Kconfig"
+ 
+ #ifdef OPLUS_FEATURE_TP_BASIC
+-source "drivers/base/kernelFwUpdate/Kconfig"
++# source "drivers/base/kernelFwUpdate/Kconfig"  # OPLUS vendor tree not shipped in OSS source
+ #endif /*OPLUS_FEATURE_TP_BASIC*/
+ 
+ config SYS_HYPERVISOR
+diff --git a/drivers/block/zram/Kconfig b/drivers/block/zram/Kconfig
+--- a/drivers/block/zram/Kconfig
++++ b/drivers/block/zram/Kconfig
+@@ -64,7 +64,7 @@
+ #endif /*OPLUS_FEATURE_ZRAM_OPT*/
+ 
+ #ifdef OPLUS_FEATURE_ZRAM_WRITEBACK
+-source "drivers/block/zram/zwb_handle/Kconfig"
++# source "drivers/block/zram/zwb_handle/Kconfig"  # OPLUS vendor tree not shipped in OSS source
+ #endif /* OPLUS_FEATURE_ZRAM_WRITEBACK */
+ 
+ config HYBRIDSWAP
+diff --git a/drivers/input/Kconfig b/drivers/input/Kconfig
+--- a/drivers/input/Kconfig
++++ b/drivers/input/Kconfig
+@@ -214,8 +214,8 @@
+ source "drivers/input/rmi4/Kconfig"
+ 
+ #ifdef OPLUS_FEATURE_FINGERPRINT
+-source "drivers/input/oplus_fp_drivers/Kconfig"
+-source "drivers/input/oplus_secure_drivers/Kconfig"
++# source "drivers/input/oplus_fp_drivers/Kconfig"  # OPLUS vendor tree not shipped in OSS source
++# source "drivers/input/oplus_secure_drivers/Kconfig"  # OPLUS vendor tree not shipped in OSS source
+ #endif
+ endif
+ 
+diff --git a/drivers/input/touchscreen/Kconfig b/drivers/input/touchscreen/Kconfig
+--- a/drivers/input/touchscreen/Kconfig
++++ b/drivers/input/touchscreen/Kconfig
+@@ -1324,7 +1324,7 @@
+ source "drivers/input/touchscreen/st/Kconfig"
+ 
+ #ifdef OPLUS_FEATURE_TP_BASIC
+-source "drivers/input/touchscreen/oplus_touchscreen/Kconfig"
++# source "drivers/input/touchscreen/oplus_touchscreen/Kconfig"  # OPLUS vendor tree not shipped in OSS source
+ #endif
+ 
+ config TOUCHSCREEN_SYNAPTICS_DSX
+diff --git a/drivers/misc/Kconfig b/drivers/misc/Kconfig
+--- a/drivers/misc/Kconfig
++++ b/drivers/misc/Kconfig
+@@ -678,11 +678,11 @@
+ source "drivers/misc/cs_press/Kconfig"
+ #endif
+ #ifdef OPLUS_FEATURE_TP_BASIC
+-source "drivers/misc/colorctrl/Kconfig"
+-source "drivers/misc/colorctrl_v2/Kconfig"
++# source "drivers/misc/colorctrl/Kconfig"  # OPLUS vendor tree not shipped in OSS source
++# source "drivers/misc/colorctrl_v2/Kconfig"  # OPLUS vendor tree not shipped in OSS source
+ #endif /* OPLUS_FEATURE_TP_BASIC */
+ #ifdef OPLUS_FEATURE_TP_BASIC//Qingjun.Wang@BSP.Haptic,add 2020/03/17 for vib aw8697
+-source "drivers/misc/aw8697_haptic/Kconfig"
++# source "drivers/misc/aw8697_haptic/Kconfig"  # OPLUS vendor tree not shipped in OSS source
+ #endif
+ source "drivers/misc/fpr_FingerprintCard/Kconfig"
+ source "drivers/misc/qrc/Kconfig"
+diff --git a/drivers/power/Kconfig b/drivers/power/Kconfig
+--- a/drivers/power/Kconfig
++++ b/drivers/power/Kconfig
+@@ -87,5 +87,5 @@
+ 	help
+ 	  Say Y to include support
+ 
+-source "drivers/power/oplus/Kconfig"
++# source "drivers/power/oplus/Kconfig"  # OPLUS vendor tree not shipped in OSS source
+ #endif
+diff --git a/drivers/scsi/Kconfig b/drivers/scsi/Kconfig
+--- a/drivers/scsi/Kconfig
++++ b/drivers/scsi/Kconfig
+@@ -512,7 +512,7 @@
+ source "drivers/scsi/megaraid/Kconfig.megaraid"
+ source "drivers/scsi/mpt3sas/Kconfig"
+ source "drivers/scsi/smartpqi/Kconfig"
+-source "drivers/scsi/oufs/Kconfig"
++# source "drivers/scsi/oufs/Kconfig"  # OPLUS vendor tree not shipped in OSS source
+ source "drivers/scsi/ufs/Kconfig"
+ 
+ config SCSI_HPTIOP
+diff --git a/drivers/soc/Kconfig b/drivers/soc/Kconfig
+--- a/drivers/soc/Kconfig
++++ b/drivers/soc/Kconfig
+@@ -19,45 +19,45 @@
+ source "drivers/soc/xilinx/Kconfig"
+ source "drivers/soc/zte/Kconfig"
+ source "drivers/soc/oplus/Kconfig"
+-source "drivers/soc/oplus/storage/Kconfig"
++# source "drivers/soc/oplus/storage/Kconfig"  # OPLUS vendor tree not shipped in OSS source
+ #ifdef OPLUS_FEATURE_IOMONITOR
+-source "drivers/soc/oplus/iomonitor/Kconfig"
++# source "drivers/soc/oplus/iomonitor/Kconfig"  # OPLUS vendor tree not shipped in OSS source
+ #endif /*OPLUS_FEATURE_IOMONITOR*/
+ #ifdef VENDOR_EDIT
+-source "drivers/soc/oplus/system/Kconfig"
++# source "drivers/soc/oplus/system/Kconfig"  # OPLUS vendor tree not shipped in OSS source
+ #endif /* VENDOR_EDIT */
+ #ifdef OPLUS_FEATURE_HEALTHINFO
+-source "drivers/soc/oplus/healthinfo/Kconfig"
++# source "drivers/soc/oplus/healthinfo/Kconfig"  # OPLUS vendor tree not shipped in OSS source
+ #endif /* OPLUS_FEATURE_HEALTHINFO */
+ 
+ #ifdef OPLUS_FEATURE_POWERINFO_STANDBY
+-source "drivers/soc/oplus/owakelock/Kconfig"
++# source "drivers/soc/oplus/owakelock/Kconfig"  # OPLUS vendor tree not shipped in OSS source
+ #endif /* OPLUS_FEATURE_POWERINFO_STANDBY */
+ 
+ #ifdef OPLUS_FEATURE_SENSOR_SMEM
+-source "drivers/soc/oplus/sensor/Kconfig"
++# source "drivers/soc/oplus/sensor/Kconfig"  # OPLUS vendor tree not shipped in OSS source
+ #endif /* OPLUS_FEATURE_SENSOR_SMEM */
+ 
+ #ifdef OPLUS_FEATURE_ESIM
+-source "drivers/soc/oplus/misc/Kconfig"
++# source "drivers/soc/oplus/misc/Kconfig"  # OPLUS vendor tree not shipped in OSS source
+ #endif /* OPLUS_FEATURE_ESIM */
+ 
+ #ifdef OPLUS_FEATURE_TPP
+ #jacky.ho@optimization add for tpp module
+-source "drivers/soc/oplus/tpp/Kconfig"
++# source "drivers/soc/oplus/tpp/Kconfig"  # OPLUS vendor tree not shipped in OSS source
+ #endif /* OPLUS_FEATURE_IM */
+ 
+ #ifdef OPLUS_FEATURE_IM
+ #ted.lin@optimization add for im module
+-source "drivers/soc/oplus/im/Kconfig"
++# source "drivers/soc/oplus/im/Kconfig"  # OPLUS vendor tree not shipped in OSS source
+ #endif /* OPLUS_FEATURE_IM */
+ 
+ #ifdef OPLUS_FEATURE_TPD
+-source "drivers/soc/oplus/tpd/Kconfig"
++# source "drivers/soc/oplus/tpd/Kconfig"  # OPLUS vendor tree not shipped in OSS source
+ #endif
+ 
+ #Add for NandSwap
+-source "drivers/soc/oplus/oplus_nandswap/Kconfig"
++# source "drivers/soc/oplus/oplus_nandswap/Kconfig"  # OPLUS vendor tree not shipped in OSS source
+ 
+ #ifdef OPLUS_FEATURE_GAME_OPT
+ source "drivers/soc/oplus/game_opt/Kconfig"
+diff --git a/drivers/soc/oplus/Kconfig b/drivers/soc/oplus/Kconfig
+--- a/drivers/soc/oplus/Kconfig
++++ b/drivers/soc/oplus/Kconfig
+@@ -6,7 +6,7 @@
+         Maybe this value is from CDT or dynamic identify by hardware
+         id.
+ 
+-source "drivers/soc/oplus/device_info/Kconfig"
++# source "drivers/soc/oplus/device_info/Kconfig"  # OPLUS vendor tree not shipped in OSS source
+ #endif /* OPLUS_FEATURE_TP_BASIC */
+ 
+ 
+@@ -19,18 +19,18 @@
+ 
+ #ifdef OPLUS_FEATURE_LOWMEM_DBG
+ #Add for dump memory usage when lowmmem occurs.
+-source "drivers/soc/oplus/lowmem_dbg/Kconfig"
++# source "drivers/soc/oplus/lowmem_dbg/Kconfig"  # OPLUS vendor tree not shipped in OSS source
+ ##endif /* OPLUS_FEATURE_LOWMEM_DBG */
+ 
+ #ifdef OPLUS_FEATURE_MIDAS
+-source "drivers/soc/oplus/midas/Kconfig"
++# source "drivers/soc/oplus/midas/Kconfig"  # OPLUS vendor tree not shipped in OSS source
+ #endif
+ 
+ #ifdef OPLUS_FEATURE_MEMLEAK_DETECT
+ #Add for svelte
+-source "drivers/soc/oplus/svelte/Kconfig"
++# source "drivers/soc/oplus/svelte/Kconfig"  # OPLUS vendor tree not shipped in OSS source
+ #endif /* OPLUS_FEATURE_MEMLEAK_DETECT */
+ 
+ #ifdef OPLUS_FEATURE_THERMAL_HORAE
+-source "drivers/soc/oplus/thermal/Kconfig"
++# source "drivers/soc/oplus/thermal/Kconfig"  # OPLUS vendor tree not shipped in OSS source
+ #endif /* OPLUS_FEATURE_THERMAL_HORAE */
+diff --git a/fs/Kconfig b/fs/Kconfig
+--- a/fs/Kconfig
++++ b/fs/Kconfig
+@@ -15,7 +15,7 @@
+ 
+ source "fs/ext2/Kconfig"
+ #ifdef CONFIG_OPLUS_FEATURE_OEXT4
+-source "fs/oext4/Kconfig"
++# source "fs/oext4/Kconfig"  # OPLUS vendor tree not shipped in OSS source
+ #else
+ #source "fs/ext4/Kconfig"
+ #endif
+@@ -265,7 +265,7 @@
+ source "fs/sysv/Kconfig"
+ source "fs/ufs/Kconfig"
+ source "fs/exofs/Kconfig"
+-source "fs/erofs/Kconfig"
++# source "fs/erofs/Kconfig"  # OPLUS vendor tree not shipped in OSS source
+ 
+ endif # MISC_FILESYSTEMS
+ 
+@@ -326,7 +326,7 @@
+ source "fs/dlm/Kconfig"
+ 
+ #ifdef OPLUS_FEATURE_EXFAT_SUPPORT
+-source "fs/exfat/Kconfig"
++# source "fs/exfat/Kconfig"  # OPLUS vendor tree not shipped in OSS source
+ #endif /*OPLUS_FEATURE_EXFAT_SUPPORT*/
+ source "fs/unicode/Kconfig"
+ 
+diff --git a/fs/proc/Kconfig b/fs/proc/Kconfig
+--- a/fs/proc/Kconfig
++++ b/fs/proc/Kconfig
+@@ -105,10 +105,10 @@
+ 	Provides aggregated per-uid information under /proc/uid.
+ 
+ #ifdef OPLUS_FEATURE_CPU_JANKINFO
+-source "fs/proc/sched_info/Kconfig"
++# source "fs/proc/sched_info/Kconfig"  # OPLUS vendor tree not shipped in OSS source
+ #endif /* OPLUS_FEATURE_CPU_JANKINFO */
+ #ifdef OPLUS_FEATURE_TASK_CPUSTATS
+-source "fs/proc/task_cpustats/Kconfig"
++# source "fs/proc/task_cpustats/Kconfig"  # OPLUS vendor tree not shipped in OSS source
+ #endif /* OPLUS_FEATURE_TASK_CPUSTATS */
+ 
+ #ifdef OPLUS_FEATURE_HEALTHINFO
+diff --git a/kernel/Kconfig b/kernel/Kconfig
+--- a/kernel/Kconfig
++++ b/kernel/Kconfig
+@@ -1,4 +1,4 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ # Copyright (C) 2018-2020 Oplus. All rights reserved.
+ 
+-source "kernel/sigkill_diagnosis/Kconfig"
++# source "kernel/sigkill_diagnosis/Kconfig"  # OPLUS vendor tree not shipped in OSS source
+diff --git a/mm/Kconfig b/mm/Kconfig
+--- a/mm/Kconfig
++++ b/mm/Kconfig
+@@ -899,15 +899,15 @@
+ 	 Any other value is ignored.
+ 
+ #ifdef OPLUS_FEATURE_HEALTHINFO
+-source "mm/healthinfo/Kconfig"
++# source "mm/healthinfo/Kconfig"  # OPLUS vendor tree not shipped in OSS source
+ #endif /* OPLUS_FEATURE_HEALTHINFO */
+ 
+ #ifdef OPLUS_FEATURE_MEMORY_ISOLATE
+-source "mm/memory_isolate/Kconfig"
++# source "mm/memory_isolate/Kconfig"  # OPLUS vendor tree not shipped in OSS source
+ #endif /*OPLUS_FEATURE_MEMORY_ISOLATE*/
+ 
+ #ifdef OPLUS_FEATURE_MULTI_KSWAPD
+-source "mm/multi_kswapd/Kconfig"
++# source "mm/multi_kswapd/Kconfig"  # OPLUS vendor tree not shipped in OSS source
+ #endif /*OPLUS_FEATURE_MULTI_KSWAPD*/
+ 
+ # if defined(OPLUS_FEATURE_PROCESS_RECLAIM)
+@@ -976,8 +976,8 @@
+           enable uxmem_opt
+ 
+ #ifdef OPLUS_FEATURE_MEMLEAK_DETECT
+-source "mm/malloc_track/Kconfig"
+-source "mm/task_mem/Kconfig"
++# source "mm/malloc_track/Kconfig"  # OPLUS vendor tree not shipped in OSS source
++# source "mm/task_mem/Kconfig"  # OPLUS vendor tree not shipped in OSS source
+ #endif
+ config FORCE_ALLOC_FROM_DMA_ZONE
+ 	bool "Force certain memory allocators to always return ZONE_DMA32 memory"
+diff --git a/net/Kconfig b/net/Kconfig
+--- a/net/Kconfig
++++ b/net/Kconfig
+@@ -482,4 +482,4 @@
+ 
+ source "net/oplus_connectivity_sla/Kconfig"
+ 
+-source "net/oplus_modules/Kconfig"
++# source "net/oplus_modules/Kconfig"  # OPLUS vendor tree not shipped in OSS source
