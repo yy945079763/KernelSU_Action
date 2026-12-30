@@ -54,6 +54,20 @@ if [ -n "${KERNEL_MODULES_SOURCE:-}" ]; then
 		fi
 	done
 
+	# --- vendor include shims -------------------------------------------------
+	# OnePlus' released charger code carries includes written for their internal
+	# layout, e.g.
+	#   #include "../../../../kernel/msm-4.19/drivers/power/supply/qcom/storm-watch.h"
+	# From vendor/oplus/kernel/charger/v1/charger_ic four levels up lands on
+	# <tree>/vendor, and from the symlinked drivers/power/oplus/v1/charger_ic it
+	# lands on <tree>/drivers; either way the preprocessor then looks for a
+	# kernel/msm-4.19 subtree that the public release does not ship. Point both
+	# spellings back at the kernel tree we are building, so the headers resolve.
+	mkdir -p "${KERNEL_DIR}/drivers/kernel"
+	ln -sfn "../.." "${KERNEL_DIR}/drivers/kernel/msm-4.19"
+	mkdir -p "${VENDOR_ROOT}/vendor/kernel"
+	ln -sfn "../../android-kernel" "${VENDOR_ROOT}/vendor/kernel/msm-4.19"
+
 	# --- vendor source fixes needed by clang's integrated assembler ----------
 	# fs/erofs points at vendor/oplus/kernel_4.19/erofs.  Its lz4armv8.S is
 	# written for GNU as (the LOCAL macro plus two instantiations of one macro
