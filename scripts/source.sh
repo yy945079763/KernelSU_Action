@@ -63,14 +63,18 @@ if [ -n "${KERNEL_MODULES_SOURCE:-}" ]; then
 	# lands on <tree>/drivers; either way the preprocessor then looks for a
 	# kernel/msm-4.19 subtree that the public release does not ship. Point both
 	# spellings back at the kernel tree we are building, so the headers resolve.
+	# Absolute targets: the relative depth differs for each of the three spellings
+	# and getting it wrong leaves a dangling link, so point straight at KERNEL_DIR.
 	mkdir -p "${KERNEL_DIR}/drivers/kernel"
-	ln -sfn "../.." "${KERNEL_DIR}/drivers/kernel/msm-4.19"
+	ln -sfn "${KERNEL_DIR}" "${KERNEL_DIR}/drivers/kernel/msm-4.19"
+	# Four levels up from charger_ic lands on <tree>/vendor when the include is
+	# spelled through the real path ...
 	mkdir -p "${VENDOR_ROOT}/vendor/kernel"
-	ln -sfn "../../android-kernel" "${VENDOR_ROOT}/vendor/kernel/msm-4.19"
-	# Once the traversal has followed the drivers/power/oplus symlink, four levels
-	# up from charger_ic lands on vendor/oplus instead, so cover that spelling too.
+	ln -sfn "${KERNEL_DIR}" "${VENDOR_ROOT}/vendor/kernel/msm-4.19"
+	# ... and on <tree>/vendor/oplus when the preprocessor works from the
+	# symlinked drivers/power/oplus spelling.
 	mkdir -p "${VENDOR_ROOT}/vendor/oplus/kernel"
-	ln -sfn "../../../android-kernel" "${VENDOR_ROOT}/vendor/oplus/kernel/msm-4.19"
+	ln -sfn "${KERNEL_DIR}" "${VENDOR_ROOT}/vendor/oplus/kernel/msm-4.19"
 
 	# --- vendor source fixes needed by clang's integrated assembler ----------
 	# fs/erofs points at vendor/oplus/kernel_4.19/erofs.  Its lz4armv8.S is
