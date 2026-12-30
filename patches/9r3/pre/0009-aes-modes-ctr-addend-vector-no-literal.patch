@@ -1,0 +1,32 @@
+From 0000000000000000000000000000000000000009 Mon Sep 17 00:00:00 2001
+From: build <build@local>
+Date: Wed, 30 Dec 2026 17:45:00 +0800
+Subject: [PATCH] arm64: crypto: aes-modes: build CTR addend vector without 65-bit literal
+
+Clang's integrated assembler rejects ldr q8, =0x30000000200000001 because the
+literal needs 65 bits (assembler error: literal value out of range for directive).
+Construct the same 4x32-bit addend vector {1,2,3,0} with movz/movk + ins instead.
+
+---
+ arch/arm64/crypto/aes-modes.S | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/arch/arm64/crypto/aes-modes.S b/arch/arm64/crypto/aes-modes.S
+--- a/arch/arm64/crypto/aes-modes.S
++++ b/arch/arm64/crypto/aes-modes.S
+@@ -232,7 +232,12 @@
+ 	bmi		.Lctr1x
+ 	cmn		w6, #4			/* 32 bit overflow? */
+ 	bcs		.Lctr1x
+-	ldr		q8, =0x30000000200000001	/* addends 1,2,3[,0] */
++	movi	v8.2d, #0
++	movz	x7, #0x1
++	movk	x7, #0x2, lsl #32
++	ins	v8.d[0], x7
++	mov	x7, #0x3
++	ins	v8.d[1], x7
+ 	dup		v7.4s, w6
+ 	mov		v0.16b, v4.16b
+ 	add		v7.4s, v7.4s, v8.4s
+-- 
+2.43.0
