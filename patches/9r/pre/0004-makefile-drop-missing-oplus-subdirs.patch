@@ -1,0 +1,368 @@
+diff --git a/arch/arm64/kernel/Makefile b/arch/arm64/kernel/Makefile
+index 7fc27fb..bdb11cd 100755
+--- a/arch/arm64/kernel/Makefile
++++ b/arch/arm64/kernel/Makefile
+@@ -75,5 +75,5 @@ AFLAGS_head.o += -DVMLINUX_PATH="\"$(realpath $(objtree)/vmlinux)\""
+ endif
+ 
+ #ifdef CONFIG_OPLUS_SECURE_GUARD
+-obj-$(CONFIG_OPLUS_SECURE_GUARD)		+=  rootguard/
++#obj-$(CONFIG_OPLUS_SECURE_GUARD)		+=  rootguard/  # OPLUS vendor subdir not shipped in OSS source
+ #endif /* CONFIG_OPLUS_SECURE_GUARD */
+\ No newline at end of file
+diff --git a/block/Makefile b/block/Makefile
+index 0a06c2c..ff0f19d 100755
+--- a/block/Makefile
++++ b/block/Makefile
+@@ -41,9 +41,9 @@ obj-$(CONFIG_BLK_INLINE_ENCRYPTION)	+= keyslot-manager.o bio-crypt-ctx.o \
+ 					   blk-crypto.o
+ obj-$(CONFIG_BLK_INLINE_ENCRYPTION_FALLBACK)	+= blk-crypto-fallback.o
+ #ifdef OPLUS_FEATURE_SCHED_ASSIST
+-obj-$(CONFIG_OPLUS_FEATURE_UXIO_FIRST)	+= uxio_first/
++#obj-$(CONFIG_OPLUS_FEATURE_UXIO_FIRST)	+= uxio_first/  # OPLUS vendor subdir not shipped in OSS source
+ #endif /*OPLUS_FEATURE_SCHED_ASSIST*/
+ 
+ #ifdef OPLUS_FEATURE_HEALTHINFO
+-obj-$(CONFIG_OPLUS_HEALTHINFO) += blk/
++#obj-$(CONFIG_OPLUS_HEALTHINFO) += blk/  # OPLUS vendor subdir not shipped in OSS source
+ #endif /* OPLUS_FEATURE_HEALTHINFO */
+\ No newline at end of file
+diff --git a/drivers/base/Makefile b/drivers/base/Makefile
+index e8226ec..1de693a 100755
+--- a/drivers/base/Makefile
++++ b/drivers/base/Makefile
+@@ -29,5 +29,5 @@ obj-y			+= test/
+ ccflags-$(CONFIG_DEBUG_DRIVER) := -DDEBUG
+ 
+ #ifdef OPLUS_FEATURE_TP_BASIC
+-obj-$(CONFIG_OPLUS_FW_UPDATE)	+=  kernelFwUpdate/
++#obj-$(CONFIG_OPLUS_FW_UPDATE)	+=  kernelFwUpdate/  # OPLUS vendor subdir not shipped in OSS source
+ #endif /*OPLUS_FEATURE_TP_BASIC*/
+diff --git a/drivers/block/zram/Makefile b/drivers/block/zram/Makefile
+index 276aa5d..133a4fa 100755
+--- a/drivers/block/zram/Makefile
++++ b/drivers/block/zram/Makefile
+@@ -5,7 +5,7 @@ zram-$(CONFIG_ZRAM_DEDUP)	+=	zram_dedup.o
+ obj-$(CONFIG_ZRAM)	+=	zram.o
+ 
+ #ifdef OPLUS_FEATURE_ZRAM_WRITEBACK
+-obj-$(CONFIG_ZWB_HANDLE) += zwb_handle/
++#obj-$(CONFIG_ZWB_HANDLE) += zwb_handle/  # OPLUS vendor subdir not shipped in OSS source
+ #endif /* OPLUS_FEATURE_ZRAM_WRITEBACK */
+ 
+ zram-$(CONFIG_HYBRIDSWAP) += hybridswap/hybridswap_main.o
+diff --git a/drivers/input/Makefile b/drivers/input/Makefile
+index a72c026..1adfa91 100755
+--- a/drivers/input/Makefile
++++ b/drivers/input/Makefile
+@@ -34,8 +34,8 @@ obj-$(CONFIG_RMI4_CORE)		+= rmi4/
+ 
+ #ifdef OPLUS_FEATURE_FINGERPRINT
+ ifneq ($(TARGET_PRODUCT), qssi)
+-obj-$(CONFIG_OPLUS_FINGERPRINT)  += oplus_fp_drivers/
+-obj-$(CONFIG_OPLUS_SECURE)  += oplus_secure_drivers/
++#obj-$(CONFIG_OPLUS_FINGERPRINT)  += oplus_fp_drivers/  # OPLUS vendor subdir not shipped in OSS source
++#obj-$(CONFIG_OPLUS_SECURE)  += oplus_secure_drivers/  # OPLUS vendor subdir not shipped in OSS source
+ #endif /* OPLUS_FEATURE_FINGERPRINT */
+ endif
+ #endif
+diff --git a/drivers/input/touchscreen/Makefile b/drivers/input/touchscreen/Makefile
+index 6e84409..cea0310 100755
+--- a/drivers/input/touchscreen/Makefile
++++ b/drivers/input/touchscreen/Makefile
+@@ -110,7 +110,7 @@ obj-$(CONFIG_TOUCHSCREEN_ZFORCE)	+= zforce_ts.o
+ obj-$(CONFIG_TOUCHSCREEN_COLIBRI_VF50)	+= colibri-vf50-ts.o
+ obj-$(CONFIG_TOUCHSCREEN_ROHM_BU21023)	+= rohm_bu21023.o
+ #ifdef OPLUS_FEATURE_TP_BASIC
+-obj-$(CONFIG_TOUCHPANEL_OPLUS) += oplus_touchscreen/
++#obj-$(CONFIG_TOUCHPANEL_OPLUS) += oplus_touchscreen/  # OPLUS vendor subdir not shipped in OSS source
+ obj-$(CONFIG_TOUCHPANEL_OPLUS) += touch.o
+ #endif
+ obj-$(CONFIG_TOUCHSCREEN_ST)		+= st/
+diff --git a/drivers/misc/Makefile b/drivers/misc/Makefile
+index 0ac0c06..3633460 100755
+--- a/drivers/misc/Makefile
++++ b/drivers/misc/Makefile
+@@ -82,12 +82,12 @@ obj-$(CONFIG_CS_F61_NDT) 	+= cs_press/
+ # endif /* OPLUS_FEATURE_TP_BASIC */
+ 
+ #ifdef OPLUS_FEATURE_TP_BASIC
+-obj-$(CONFIG_COLOR_CTRL) 	+= colorctrl/
+-obj-$(CONFIG_COLOR_CTRL_V2) 	+= colorctrl_v2/
++#obj-$(CONFIG_COLOR_CTRL) 	+= colorctrl/  # OPLUS vendor subdir not shipped in OSS source
++#obj-$(CONFIG_COLOR_CTRL_V2) 	+= colorctrl_v2/  # OPLUS vendor subdir not shipped in OSS source
+ #endif /* OPLUS_FEATURE_TP_BASIC */
+ 
+ #ifdef VENDOR_EDIT//Qingjun.Wang@BSP.Haptic,add 2020/03/17 for vib aw8697
+-obj-$(CONFIG_AW8697_HAPTIC)     += aw8697_haptic/
++#obj-$(CONFIG_AW8697_HAPTIC)     += aw8697_haptic/  # OPLUS vendor subdir not shipped in OSS source
+ #endif
+ 
+ obj-$(CONFIG_FPR_FPC)		+= fpr_FingerprintCard/
+diff --git a/drivers/power/Makefile b/drivers/power/Makefile
+index f08750e..81887c3 100755
+--- a/drivers/power/Makefile
++++ b/drivers/power/Makefile
+@@ -2,6 +2,6 @@ obj-$(CONFIG_POWER_AVS)		+= avs/
+ obj-$(CONFIG_POWER_RESET)	+= reset/
+ obj-$(CONFIG_POWER_SUPPLY)	+= supply/
+ #ifdef OPLUS_FEATURE_CHG_BASIC
+-obj-$(CONFIG_OPLUS_SM7250R_CHARGER)	+= oplus/
+-obj-$(CONFIG_OPLUS_SM8250_CHARGER)	+= oplus/
++#obj-$(CONFIG_OPLUS_SM7250R_CHARGER)	+= oplus/  # OPLUS vendor subdir not shipped in OSS source
++#obj-$(CONFIG_OPLUS_SM8250_CHARGER)	+= oplus/  # OPLUS vendor subdir not shipped in OSS source
+ #endif
+diff --git a/drivers/soc/Makefile b/drivers/soc/Makefile
+index 2857a5b..072ea80 100755
+--- a/drivers/soc/Makefile
++++ b/drivers/soc/Makefile
+@@ -26,51 +26,51 @@ obj-$(CONFIG_PLAT_VERSATILE)	+= versatile/
+ obj-y				+= xilinx/
+ obj-$(CONFIG_ARCH_ZX)		+= zte/
+ obj-y                           += oplus/
+-obj-y				+= oplus/storage/
++#obj-y				+= oplus/storage/  # OPLUS vendor subdir not shipped in OSS source
+ #ifdef VENDOR_EDIT
+-obj-$(CONFIG_OPLUS_SYSTEM_KERNEL)	+= oplus/system/
++#obj-$(CONFIG_OPLUS_SYSTEM_KERNEL)	+= oplus/system/  # OPLUS vendor subdir not shipped in OSS source
+ #endif /* VENDOR_EDIT */
+ 
+ #ifdef OPLUS_FEATURE_IOMONITOR
+-obj-$(CONFIG_IOMONITOR)    +=  oplus/iomonitor/
++#obj-$(CONFIG_IOMONITOR)    +=  oplus/iomonitor/  # OPLUS vendor subdir not shipped in OSS source
+ #endif /*OPLUS_FEATURE_IOMONITOR*/
+ 
+ #ifdef OPLUS_FEATURE_SENSOR_SMEM
+-obj-y						+= oplus/sensor/
++#obj-y						+= oplus/sensor/  # OPLUS vendor subdir not shipped in OSS source
+ #endif
+ #ifdef OPLUS_FEATURE_SENSOR_CRASH_MONITOR
+-obj-$(CONFIG_OPLUS_FEATURE_SENSOR_CRASH_MONITOR)	+= oplus/oplus_slpirst/
++#obj-$(CONFIG_OPLUS_FEATURE_SENSOR_CRASH_MONITOR)	+= oplus/oplus_slpirst/  # OPLUS vendor subdir not shipped in OSS source
+ #endif
+ 
+ 
+ #ifdef OPLUS_FEATURE_HEALTHINFO
+-obj-y     +=  oplus/healthinfo/
++#obj-y     +=  oplus/healthinfo/  # OPLUS vendor subdir not shipped in OSS source
+ #endif /* OPLUS_FEATURE_HEALTHINFO */
+ 
+ #ifdef OPLUS_FEATURE_POWERINFO_STANDBY
+-obj-$(CONFIG_OPLUS_WAKELOCK_PROFILER) += oplus/owakelock/
++#obj-$(CONFIG_OPLUS_WAKELOCK_PROFILER) += oplus/owakelock/  # OPLUS vendor subdir not shipped in OSS source
+ #endif /* OPLUS_FEATURE_POWERINFO_STANDBY */
+ 
+ #ifdef OPLUS_FEATURE_ESIM
+-obj-y += oplus/misc/
++#obj-y += oplus/misc/  # OPLUS vendor subdir not shipped in OSS source
+ #endif /* OPLUS_FEATURE_ESIM */
+ 
+ #ifdef OPLUS_FEATURE_TPP
+ #jacky.ho@optimization add for tpp module
+-obj-$(CONFIG_OPLUS_FEATURE_TPP) += oplus/tpp/
++#obj-$(CONFIG_OPLUS_FEATURE_TPP) += oplus/tpp/  # OPLUS vendor subdir not shipped in OSS source
+ #endif /* OPLUS_FEATURE_TPP */
+ 
+ #ifdef OPLUS_FEATURE_IM
+ #ted.lin@optimization add for im module
+-obj-$(CONFIG_OPLUS_FEATURE_IM) += oplus/im/
++#obj-$(CONFIG_OPLUS_FEATURE_IM) += oplus/im/  # OPLUS vendor subdir not shipped in OSS source
+ #endif /* OPLUS_FEATURE_IM */
+ 
+ #ifdef OPLUS_FEATURE_TPD
+-obj-$(CONFIG_OPLUS_FEATURE_TPD)     +=  oplus/tpd/
++#obj-$(CONFIG_OPLUS_FEATURE_TPD)     +=  oplus/tpd/  # OPLUS vendor subdir not shipped in OSS source
+ #endif
+ 
+ #Add for NandSwap
+-obj-$(CONFIG_NANDSWAP)		+= oplus/oplus_nandswap/
++#obj-$(CONFIG_NANDSWAP)		+= oplus/oplus_nandswap/  # OPLUS vendor subdir not shipped in OSS source
+ 
+ #ifdef OPLUS_FEATURE_GAME_OPT
+ obj-$(CONFIG_OPLUS_FEATURE_GAME_OPT) += oplus/game_opt/
+diff --git a/drivers/soc/oplus/Makefile b/drivers/soc/oplus/Makefile
+index 3b5174c..2ffd1d6 100755
+--- a/drivers/soc/oplus/Makefile
++++ b/drivers/soc/oplus/Makefile
+@@ -1,22 +1,22 @@
+-obj-$(CONFIG_OPLUS_COMMON_SOFT)  +=  device_info/
++#obj-$(CONFIG_OPLUS_COMMON_SOFT)  +=  device_info/  # OPLUS vendor subdir not shipped in OSS source
+ 
+ #ifdef OPLUS_FEATURE_LOWMEM_DBG
+ #Add for dump mem when shrink
+-obj-$(CONFIG_OPLUS_FEATURE_LOWMEM_DBG)	+=  lowmem_dbg/
++#obj-$(CONFIG_OPLUS_FEATURE_LOWMEM_DBG)	+=  lowmem_dbg/  # OPLUS vendor subdir not shipped in OSS source
+ #endif /* OPLUS_FEATURE_LOWMEM_DBG */
+ 
+ #ifdef VENDOR_EDIT
+-obj-$(CONFIG_OPLUS_FEATURE_MIDAS)    += midas/
++#obj-$(CONFIG_OPLUS_FEATURE_MIDAS)    += midas/  # OPLUS vendor subdir not shipped in OSS source
+ #endif /* VENDOR_EDIT */
+ 
+ #ifdef OPLUS_FEATURE_MEMLEAK_DETECT
+ #Add for svelte logging
+-obj-$(CONFIG_SVELTE) +=  svelte/
++#obj-$(CONFIG_SVELTE) +=  svelte/  # OPLUS vendor subdir not shipped in OSS source
+ #endif /* OPLUS_FEATURE_MEMLEAK_DETECT */
+ 
+ 
+ #ifdef OPLUS_FEATURE_THERMAL_HORAE
+-obj-$(CONFIG_HORAE_THERMAL_SHELL) += thermal/
++#obj-$(CONFIG_HORAE_THERMAL_SHELL) += thermal/  # OPLUS vendor subdir not shipped in OSS source
+ #endif /* OPLUS_FEATURE_THERMAL_HORAE */
+ 
+ #ifdef OPLUS_FEATURE_GPIO_NC
+diff --git a/drivers/staging/android/ion/Makefile b/drivers/staging/android/ion/Makefile
+index 1138eb3..b48ffb1 100644
+--- a/drivers/staging/android/ion/Makefile
++++ b/drivers/staging/android/ion/Makefile
+@@ -8,5 +8,5 @@ obj-$(CONFIG_ION) +=	ion.o ion-ioctl.o ion_heap.o \
+ obj-$(CONFIG_OPLUS_ION_BOOSTPOOL) += oplus_ion_boost_pool.o
+ 
+ #ifdef OPLUS_FEATURE_HEALTHINFO
+-obj-y	+= ion/
++#obj-y	+= ion/  # OPLUS vendor subdir not shipped in OSS source
+ #endif /* OPLUS_FEATURE_HEALTHINFO */
+diff --git a/drivers/video/fbdev/msm/Makefile b/drivers/video/fbdev/msm/Makefile
+index 37f193e..2432112 100644
+--- a/drivers/video/fbdev/msm/Makefile
++++ b/drivers/video/fbdev/msm/Makefile
+@@ -1,7 +1,7 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ ccflags-y += -I$(src)
+ 
+-obj-$(CONFIG_FB_MSM_MDSS_MHL3) += mhl3/
++#obj-$(CONFIG_FB_MSM_MDSS_MHL3) += mhl3/  # OPLUS vendor subdir not shipped in OSS source
+ obj-$(CONFIG_MSM_DBA) += msm_dba/
+ 
+ ifeq ($(CONFIG_FB_MSM_MDSS_MDP3), y)
+diff --git a/fs/Makefile b/fs/Makefile
+index f6379b7..5b5ff4d 100755
+--- a/fs/Makefile
++++ b/fs/Makefile
+@@ -86,7 +86,7 @@ obj-$(CONFIG_HFSPLUS_FS)	+= hfsplus/ # Before hfs to find wrapped HFS+
+ obj-$(CONFIG_HFS_FS)		+= hfs/
+ obj-$(CONFIG_ECRYPT_FS)		+= ecryptfs/
+ ifneq ($(TARGET_PRODUCT),qssi)
+-obj-$(CONFIG_SDCARD_FS)		+= osdcardfs/
++#obj-$(CONFIG_SDCARD_FS)		+= osdcardfs/  # OPLUS vendor subdir not shipped in OSS source
+ else
+ obj-$(CONFIG_SDCARD_FS)		+= sdcardfs/
+ endif
+@@ -138,8 +138,8 @@ obj-$(CONFIG_CEPH_FS)		+= ceph/
+ obj-$(CONFIG_PSTORE)		+= pstore/
+ obj-$(CONFIG_EFIVAR_FS)		+= efivarfs/
+ ifeq ($(CONFIG_OPLUS_FEATURE_EROFS),y)
+-obj-$(CONFIG_EROFS_FS)		+= erofs/
++#obj-$(CONFIG_EROFS_FS)		+= erofs/  # OPLUS vendor subdir not shipped in OSS source
+ endif
+ #ifdef OPLUS_FEATURE_EXFAT_SUPPORT
+-obj-$(CONFIG_EXFAT_FS)		+= exfat/
++#obj-$(CONFIG_EXFAT_FS)		+= exfat/  # OPLUS vendor subdir not shipped in OSS source
+ #endif /*OPLUS_FEATURE_EXFAT_SUPPORT*/
+diff --git a/fs/proc/Makefile b/fs/proc/Makefile
+index a3b8d3d..37b3e12 100755
+--- a/fs/proc/Makefile
++++ b/fs/proc/Makefile
+@@ -35,9 +35,9 @@ proc-$(CONFIG_PROC_VMCORE)	+= vmcore.o
+ proc-$(CONFIG_PRINTK)	+= kmsg.o
+ proc-$(CONFIG_PROC_PAGE_MONITOR)	+= page.o
+ #ifdef OPLUS_FEATURE_HEALTHINFO
+-obj-y	+= healthinfo/
++#obj-y	+= healthinfo/  # OPLUS vendor subdir not shipped in OSS source
+ #endif /* OPLUS_FEATURE_HEALTHINFO */
+ #ifdef OPLUS_FEATURE_TASK_CPUSTATS
+-obj-y	+= task_cpustats/
++#obj-y	+= task_cpustats/  # OPLUS vendor subdir not shipped in OSS source
+ #endif /* OPLUS_FEATURE_TASK_CPUSTATS */
+-obj-$(CONFIG_OPLUS_FEATURE_CPU_JANKINFO)	+= sched_info/
++#obj-$(CONFIG_OPLUS_FEATURE_CPU_JANKINFO)	+= sched_info/  # OPLUS vendor subdir not shipped in OSS source
+diff --git a/kernel/Makefile b/kernel/Makefile
+index 2565242..fe364d6 100755
+--- a/kernel/Makefile
++++ b/kernel/Makefile
+@@ -58,7 +58,7 @@ obj-y += dma/
+ 
+ 
+ #ifdef CONFIG_OPLUS_SECURE_GUARD
+-obj-$(CONFIG_OPLUS_SECURE_GUARD) += keventupload/
++#obj-$(CONFIG_OPLUS_SECURE_GUARD) += keventupload/  # OPLUS vendor subdir not shipped in OSS source
+ #endif /* CONFIG_OPLUS_SECURE_GUARD */
+ 
+ 
+@@ -137,13 +137,13 @@ obj-$(CONFIG_ZONE_DEVICE) += memremap.o
+ obj-$(CONFIG_RSEQ) += rseq.o
+ 
+ #ifdef OPLUS_FEATURE_SCHED_ASSIST
+-obj-y += sched_assist/
+-obj-$(CONFIG_OPLUS_FEATURE_FRAME_BOOST) += tuning/
+-obj-$(CONFIG_UA_KERNEL_CPU_IOCTL) += uad/
++#obj-y += sched_assist/  # OPLUS vendor subdir not shipped in OSS source
++#obj-$(CONFIG_OPLUS_FEATURE_FRAME_BOOST) += tuning/  # OPLUS vendor subdir not shipped in OSS source
++#obj-$(CONFIG_UA_KERNEL_CPU_IOCTL) += uad/  # OPLUS vendor subdir not shipped in OSS source
+ #endif /* OPLUS_FEATURE_SCHED_ASSIST */
+ 
+ #ifdef OPLUS_FEATURE_SCHED_ASSIST
+-obj-y += special_opt/
++#obj-y += special_opt/  # OPLUS vendor subdir not shipped in OSS source
+ #endif /* OPLUS_FEATURE_SCHED_ASSIST */
+ 
+ $(obj)/configs.o: $(obj)/config_data.h
+@@ -166,4 +166,4 @@ $(obj)/kheaders_data.tar.xz: FORCE
+ 
+ clean-files := kheaders_data.tar.xz kheaders.md5
+ 
+-obj-$(CONFIG_OPLUS_FEATURE_SIGKILL_DIAGNOSIS) += sigkill_diagnosis/
++#obj-$(CONFIG_OPLUS_FEATURE_SIGKILL_DIAGNOSIS) += sigkill_diagnosis/  # OPLUS vendor subdir not shipped in OSS source
+diff --git a/mm/Makefile b/mm/Makefile
+index ea7c0eb..5e4e030 100755
+--- a/mm/Makefile
++++ b/mm/Makefile
+@@ -112,15 +112,15 @@ obj-$(CONFIG_PROCESS_RECLAIM)	+= process_reclaim.o
+ obj-$(CONFIG_DAMON) += damon/
+ 
+ #ifdef OPLUS_FEATURE_HEALTHINFO
+-obj-y += healthinfo/
++#obj-y += healthinfo/  # OPLUS vendor subdir not shipped in OSS source
+ #endif /* OPLUS_FEATURE_HEALTHINFO */
+ 
+ #ifdef OPLUS_FEATURE_MEMORY_ISOLATE
+-obj-$(CONFIG_OPLUS_MEMORY_ISOLATE) += memory_isolate/
++#obj-$(CONFIG_OPLUS_MEMORY_ISOLATE) += memory_isolate/  # OPLUS vendor subdir not shipped in OSS source
+ #endif /*OPLUS_FEATURE_MEMORY_ISOLATE*/
+ 
+ #ifdef OPLUS_FEATURE_MULTI_KSWAPD
+-obj-$(CONFIG_OPLUS_MULTI_KSWAPD) += multi_kswapd/
++#obj-$(CONFIG_OPLUS_MULTI_KSWAPD) += multi_kswapd/  # OPLUS vendor subdir not shipped in OSS source
+ #endif /*OPLUS_FEATURE_MULTI_KSWAPD*/
+ 
+ #if defined(OPLUS_FEATURE_PROCESS_RECLAIM)
+@@ -141,7 +141,7 @@ obj-$(CONFIG_PHYSICAL_ANTI_FRAGMENTATION) += multi_freearea.o
+ 
+ #if defined(OPLUS_FEATURE_MEMLEAK_DETECT)
+ ifeq ($(OPLUS_FEATURE_MEMLEAK_DETECT), yes)
+-obj-$(CONFIG_DUMP_TASKS_MEM) += task_mem/
++#obj-$(CONFIG_DUMP_TASKS_MEM) += task_mem/  # OPLUS vendor subdir not shipped in OSS source
+ endif
+ #endif /*defined(OPLUS_FEATURE_MEMLEAK_DETECT)
+ 
+@@ -150,7 +150,7 @@ obj-$(CONFIG_SHRINK_LRU_TRYLOCK) += reclaim_lessdelay.o
+ obj-$(CONFIG_KSHRINK_SLABD) += kshrink_slabd.o
+ 
+ #ifdef OPLUS_FEATURE_PROACTIVE_COMPACT
+-obj-$(CONFIG_PROACTIVE_COMPACT) += proactive_compact/
++#obj-$(CONFIG_PROACTIVE_COMPACT) += proactive_compact/  # OPLUS vendor subdir not shipped in OSS source
+ #endif /* OPLUS_FEATURE_PROACTIVE_COMPACT */
+ obj-$(CONFIG_OPLUS_UXMEM_OPT) += ux_page_pool.o
+ obj-$(CONFIG_OPLUS_DYNAMIC_READAHEAD) += dynamic_readhead.o
+diff --git a/net/Makefile b/net/Makefile
+index 5e0afbe..e2e96de 100755
+--- a/net/Makefile
++++ b/net/Makefile
+@@ -131,5 +131,5 @@ ifneq ($(OPLUS_FEATURE_WIFI_ROUTERBOOST),)
+ obj-y				+= oplus_router_boost/
+ endif #/* OPLUS_FEATURE_WIFI_ROUTERBOOST */
+ 
+-obj-y                           += oplus_modules/
++#obj-y                           += oplus_modules/  # OPLUS vendor subdir not shipped in OSS source
+ 
