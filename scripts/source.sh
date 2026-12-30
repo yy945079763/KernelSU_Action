@@ -67,6 +67,10 @@ if [ -n "${KERNEL_MODULES_SOURCE:-}" ]; then
 	ln -sfn "../.." "${KERNEL_DIR}/drivers/kernel/msm-4.19"
 	mkdir -p "${VENDOR_ROOT}/vendor/kernel"
 	ln -sfn "../../android-kernel" "${VENDOR_ROOT}/vendor/kernel/msm-4.19"
+	# Once the traversal has followed the drivers/power/oplus symlink, four levels
+	# up from charger_ic lands on vendor/oplus instead, so cover that spelling too.
+	mkdir -p "${VENDOR_ROOT}/vendor/oplus/kernel"
+	ln -sfn "../../../android-kernel" "${VENDOR_ROOT}/vendor/oplus/kernel/msm-4.19"
 
 	# --- vendor source fixes needed by clang's integrated assembler ----------
 	# fs/erofs points at vendor/oplus/kernel_4.19/erofs.  Its lz4armv8.S is
