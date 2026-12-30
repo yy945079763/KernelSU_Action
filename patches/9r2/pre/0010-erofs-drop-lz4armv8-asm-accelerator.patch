@@ -1,16 +1,16 @@
 From 0000000000000000000000000000000000000010 Mon Sep 17 00:00:00 2001
 From: build <build@local>
-Date: Wed, 30 Dec 2026 18:00:00 +0800
+Date: Wed, 30 Dec 2026 18:10:00 +0800
 Subject: [PATCH] erofs: drop vendor lz4armv8 NEON decompressor (breaks clang IAS)
 
 fs/erofs/lz4armv8/lz4armv8.S relies on the GNU-as only LOCAL macro and
-re-instantiated global labels, so clang's integrated assembler refuses it:
+re-instantiates global labels, which clang's integrated assembler rejects:
 
   lz4armv8.S:296: error: unrecognized instruction mnemonic
   <instantiation>:16: error: symbol 'Lz4_decompress_begin' is already defined
 
 Build without the asm accelerator; the portable C LZ4 decoder in lz4.c is
-used instead (same results, only slower decompression).
+used instead (same output, only slower decompression).
 ---
  fs/erofs/Makefile            | 4 ----
  fs/erofs/lz4armv8/lz4accel.h | 2 +-
@@ -19,7 +19,7 @@ used instead (same results, only slower decompression).
 diff --git a/fs/erofs/Makefile b/fs/erofs/Makefile
 --- a/fs/erofs/Makefile
 +++ b/fs/erofs/Makefile
-@@ -8,9 +8,5 @@
+@@ -8,8 +8,4 @@
  erofs-objs := super.o inode.o data.o namei.o dir.o utils.o
  erofs-$(CONFIG_EROFS_FS_XATTR) += xattr.o
  erofs-$(CONFIG_EROFS_FS_ZIP) += decompressor.o zmap.o zdata.o
@@ -28,7 +28,6 @@ diff --git a/fs/erofs/Makefile b/fs/erofs/Makefile
 -                          lz4accel.o           \
 -                          lz4armv8.o           \
 -                          )
- 
 diff --git a/fs/erofs/lz4armv8/lz4accel.h b/fs/erofs/lz4armv8/lz4accel.h
 --- a/fs/erofs/lz4armv8/lz4accel.h
 +++ b/fs/erofs/lz4armv8/lz4accel.h
@@ -37,7 +36,7 @@ diff --git a/fs/erofs/lz4armv8/lz4accel.h b/fs/erofs/lz4armv8/lz4accel.h
  #define LZ4_FAST_MARGIN                (128)
  
 -#if defined(CONFIG_ARM64) && defined(CONFIG_KERNEL_MODE_NEON)
-+#if 0 /* lz4armv8.S not clang-AS compatible; use the C LZ4 decoder */
++#if 0 /* lz4armv8.S not clang-AS compatible; use the C decoder */
  #include <asm/neon.h>
  #include <asm/cputype.h>
  
