@@ -26,6 +26,7 @@ declare -A DEFAULTS=(
 	[KERNEL_IMAGE_NAME]="Image.gz-dtb"
 	[ARCH]="arm64"
 	[KERNEL_NAME]=""
+	[DEVICE]=""
 	[ADD_LOCALVERSION_TO_FILENAME]="false"
 	[EXTRA_CMDS]=""
 	[CUSTOM_CMDS]=""
@@ -376,7 +377,7 @@ main() {
 	local device
 	device=$(printf '%s' "${CFG[KERNEL_CONFIG]}" | sed 's!.*/!!; s/_defconfig$//; s/_user$//; s/-perf$//')
 	[ -n "${CFG[KERNEL_NAME]}" ] && device=${CFG[KERNEL_NAME]}
-	CFG[DEVICE]=$device
+	[ -n "${CFG[DEVICE]:-}" ] || CFG[DEVICE]=$device
 
 	summary "### Build configuration"
 	summary ""
