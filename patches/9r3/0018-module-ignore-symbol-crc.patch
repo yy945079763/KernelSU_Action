@@ -1,0 +1,12 @@
+--- a/kernel/module.c
++++ b/kernel/module.c
+@@ -1288,5 +1288,9 @@
+ 	unsigned int versindex = info->index.vers;
+ 	unsigned int i, num_versions;
+ 	struct modversion_info *versions;
+ 
++	/* Patched: OnePlus prebuilt vendor modules carry symbol CRCs computed
++	 * against the original kernel image; a rebuilt kernel can never match
++	 * them, so accept any version information instead of rejecting. */
++	return 1;
+ 	/* Exporting module didn't supply crcs?  OK, we're already tainted. */
